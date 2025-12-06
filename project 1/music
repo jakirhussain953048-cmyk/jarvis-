@@ -1,0 +1,16 @@
+import os
+
+# Music folder ka path specify karein
+MUSIC_FOLDER = "/path/to/your/music/library"  # Ise badalna hoga!
+
+def find_song(song_name):
+    # Folder mein gaana search karein
+    for file in os.listdir(MUSIC_FOLDER):
+        # Yahan aap file ke naam mein song_name search kar sakte hain
+        if song_name.lower() in file.lower() and file.endswith(('.mp3', '.wav')):
+            return os.path.join(MUSIC_FOLDER, file)
+    return None
+
+# Example:
+# song_path = find_song("Arijit Singh")
+# print(song_path)
